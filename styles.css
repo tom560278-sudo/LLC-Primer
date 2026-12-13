@@ -2834,7 +2834,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .bs-section {
-  padding: 2.25rem 0;
+  padding: 0rem 0;
 }
 
 .bs-section--alt {
