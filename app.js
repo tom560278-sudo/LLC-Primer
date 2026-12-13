@@ -397,16 +397,53 @@ function initMobileMenu() {
     const link = item.querySelector(".nav-link");
     const dropdown = item.querySelector(".dropdown-menu");
     if (dropdown && link) {
+      link.setAttribute("aria-haspopup", "true");
+      link.setAttribute("aria-expanded", "false");
+
       link.addEventListener("click", (e) => {
         if (window.innerWidth <= 1140) {
           const isOpen = item.classList.contains("open");
-          navItems.forEach(other => other.classList.remove("open"));
+          navItems.forEach(other => {
+            other.classList.remove("open");
+            const ol = other.querySelector(".nav-link");
+            if (ol) ol.setAttribute("aria-expanded", "false");
+          });
           if (!isOpen) {
             e.preventDefault();
             item.classList.add("open");
+            link.setAttribute("aria-expanded", "true");
           }
         }
       });
+
+      item.addEventListener("mouseenter", () => item.classList.remove("esc-closed"));
+      item.addEventListener("focusin", () => {
+        item.classList.remove("esc-closed");
+        link.setAttribute("aria-expanded", "true");
+      });
+      item.addEventListener("focusout", (e) => {
+        if (!item.contains(e.relatedTarget)) {
+          link.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      navItems.forEach(item => {
+        item.classList.remove("open", "kb-open");
+        item.classList.add("esc-closed");
+        const l = item.querySelector(".nav-link");
+        if (l) l.setAttribute("aria-expanded", "false");
+      });
+      if (menu.classList.contains("active")) {
+        menu.classList.remove("active");
+        toggle.classList.remove("active");
+        toggle.focus();
+      } else if (document.activeElement && menu.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
     }
   });
 }
@@ -1068,9 +1105,9 @@ function ensureSearchModalExists() {
     overlay.innerHTML = `
       <div class="modal-card">
         <button class="modal-close" onclick="closeSearchModal()" aria-label="Close search">&times;</button>
-        <h3 id="searchModalTitle" style="color: #FFFFFF; margin-bottom: 1rem;">Search 50-State LLC Fees &amp; Guides</h3>
-        <input type="text" id="searchInput" placeholder="Type state name (e.g. Wyoming, Texas, Florida)..." class="state-select-box" style="margin-bottom: 1rem;" aria-label="Search state guides" autocomplete="off">
-        <div id="searchResults" style="max-height: 250px; overflow-y: auto;"></div>
+        <h3 id="searchModalTitle" style="color: #FFFFFF; margin-bottom: 1rem;">Search LLC Guides, Software &amp; Tools</h3>
+        <input type="text" id="searchInput" placeholder="Search state, LLC topic, software, or tool (e.g. Wyoming, QuickBooks, CRM)..." class="state-select-box" style="margin-bottom: 1rem;" aria-label="Search guides, business software, and tools" autocomplete="off">
+        <div id="searchResults" style="max-height: 290px; overflow-y: auto;"></div>
       </div>
     `;
     document.body.appendChild(overlay);
@@ -1079,6 +1116,92 @@ function ensureSearchModalExists() {
   return overlay;
 }
 
+const SITE_SEARCH_INDEX = [
+  { title: "Business Software for LLC Owners (Main Hub)", url: "business-software.html", category: "Business Software", keywords: "business software hub tools operations directory" },
+  { title: "Business Software Finder", url: "business-software-finder.html", category: "Interactive Tool", keywords: "software finder quiz recommendation stack" },
+  { title: "Business Software Cost Calculator", url: "business-software-cost-calculator.html", category: "Interactive Tool", keywords: "software cost calculator subscription budget expense" },
+  { title: "Business Software Setup Checklist", url: "business-software-checklist.html", category: "Interactive Tool", keywords: "software setup checklist security onboarding" },
+  { title: "Essential Software for Newly Formed LLCs", url: "essential-software-for-new-llcs.html", category: "Foundations", keywords: "new llc essential software startup" },
+  { title: "How to Choose Business Software", url: "how-to-choose-business-software.html", category: "Foundations", keywords: "choose evaluate software criteria" },
+  { title: "Free vs. Paid Business Software", url: "free-vs-paid-business-software.html", category: "Foundations", keywords: "free vs paid software tier limits" },
+  { title: "Small Business Software Cost Guide", url: "small-business-software-cost-guide.html", category: "Foundations", keywords: "software pricing cost guide budget" },
+  { title: "Business Software Setup Checklist Guide", url: "business-software-setup-checklist-guide.html", category: "Foundations", keywords: "setup checklist guide rollout security" },
+  { title: "Software Integrations for Small Businesses", url: "software-integrations-for-small-businesses.html", category: "Foundations", keywords: "integrations api native zapier sync" },
+  { title: "Accounting & Bookkeeping Software (Category Hub)", url: "accounting-bookkeeping-software.html", category: "Category Hub", keywords: "accounting bookkeeping expense tax" },
+  { title: "Best Accounting Software for LLCs", url: "best-accounting-software-for-llcs.html", category: "Accounting", keywords: "best accounting software quickbooks xero freshbooks zoho wave" },
+  { title: "How to Set Up Accounting for an LLC", url: "how-to-set-up-accounting-for-an-llc.html", category: "Accounting", keywords: "setup accounting chart of accounts bank feed" },
+  { title: "Bookkeeping Software for Small Businesses", url: "bookkeeping-software-for-small-businesses.html", category: "Accounting", keywords: "bookkeeping software reconciliation" },
+  { title: "Expense Tracking Software for LLC Owners", url: "expense-tracking-software-for-llcs.html", category: "Accounting", keywords: "expense tracking receipts mileage deductions" },
+  { title: "FreshBooks Review (2026)", url: "freshbooks-review.html", category: "Software Review", keywords: "freshbooks review pricing invoicing accounting" },
+  { title: "QuickBooks Online Review (2026)", url: "quickbooks-online-review.html", category: "Software Review", keywords: "quickbooks online review pricing accounting" },
+  { title: "Xero Review (2026)", url: "xero-review.html", category: "Software Review", keywords: "xero review pricing unlimited users accounting" },
+  { title: "Zoho Books Review (2026)", url: "zoho-books-review.html", category: "Software Review", keywords: "zoho books review free plan accounting" },
+  { title: "FreshBooks vs. QuickBooks", url: "freshbooks-vs-quickbooks.html", category: "Comparison", keywords: "freshbooks vs quickbooks compare" },
+  { title: "QuickBooks vs. Xero", url: "quickbooks-vs-xero.html", category: "Comparison", keywords: "quickbooks vs xero compare" },
+  { title: "Accounting Software for Single-Member LLCs", url: "accounting-software-for-single-member-llcs.html", category: "Accounting", keywords: "single-member llc accounting schedule c" },
+  { title: "Invoicing & Payments Software (Category Hub)", url: "invoicing-payments-software.html", category: "Category Hub", keywords: "invoicing payments billing ach" },
+  { title: "Best Invoicing Software for Small Businesses", url: "best-invoicing-software-for-small-businesses.html", category: "Invoicing", keywords: "best invoicing software wave square stripe freshbooks" },
+  { title: "How to Create Professional Business Invoices", url: "how-to-create-professional-business-invoices.html", category: "Invoicing", keywords: "create professional invoice template numbering" },
+  { title: "Recurring Invoicing Software", url: "recurring-invoicing-software.html", category: "Invoicing", keywords: "recurring invoicing retainers subscriptions" },
+  { title: "Invoicing Software for Freelancers and Consultants", url: "invoicing-software-for-freelancers-consultants.html", category: "Invoicing", keywords: "invoicing freelancers consultants time tracking" },
+  { title: "How to Track and Manage Unpaid Invoices", url: "how-to-track-and-manage-unpaid-invoices.html", category: "Invoicing", keywords: "unpaid invoices accounts receivable reminders" },
+  { title: "CRM & Sales Software (Category Hub)", url: "crm-sales-software.html", category: "Category Hub", keywords: "crm sales pipeline customer management" },
+  { title: "Best CRM Software for Small Businesses", url: "best-crm-software-for-small-businesses.html", category: "CRM & Sales", keywords: "best crm software hubspot pipedrive zoho" },
+  { title: "Do Small Businesses Need a CRM?", url: "do-small-businesses-need-a-crm.html", category: "CRM & Sales", keywords: "do small businesses need a crm spreadsheet" },
+  { title: "HubSpot CRM Review (2026)", url: "hubspot-crm-review.html", category: "Software Review", keywords: "hubspot crm review free starter professional" },
+  { title: "Pipedrive Review (2026)", url: "pipedrive-review.html", category: "Software Review", keywords: "pipedrive review pricing sales pipeline" },
+  { title: "Zoho CRM Review (2026)", url: "zoho-crm-review.html", category: "Software Review", keywords: "zoho crm review free edition pricing" },
+  { title: "HubSpot vs. Pipedrive", url: "hubspot-vs-pipedrive.html", category: "Comparison", keywords: "hubspot vs pipedrive compare crm" },
+  { title: "CRM Software for Service-Based Businesses", url: "crm-software-for-service-based-businesses.html", category: "CRM & Sales", keywords: "crm service businesses onboarding intake" },
+  { title: "Productivity & Project Management (Category Hub)", url: "productivity-project-management-software.html", category: "Category Hub", keywords: "productivity project management tasks collaboration" },
+  { title: "Best Project Management Software for Small Businesses", url: "best-project-management-software-for-small-businesses.html", category: "Productivity", keywords: "best project management software clickup monday notion" },
+  { title: "Best Productivity Software for Entrepreneurs", url: "best-productivity-software-for-entrepreneurs.html", category: "Productivity", keywords: "productivity software entrepreneurs tasks notes" },
+  { title: "ClickUp Review (2026)", url: "clickup-review.html", category: "Software Review", keywords: "clickup review pricing tasks docs" },
+  { title: "monday.com Review (2026)", url: "monday-com-review.html", category: "Software Review", keywords: "monday.com review pricing boards 3-seat" },
+  { title: "Notion Review (2026)", url: "notion-review.html", category: "Software Review", keywords: "notion review pricing wiki docs databases" },
+  { title: "ClickUp vs. monday.com", url: "clickup-vs-monday.html", category: "Comparison", keywords: "clickup vs monday compare project management" },
+  { title: "Project Management Software for Small Agencies", url: "project-management-software-for-small-agencies.html", category: "Productivity", keywords: "project management small agencies retainers" },
+  { title: "Website & E-commerce Software (Category Hub)", url: "website-ecommerce-software.html", category: "Category Hub", keywords: "website ecommerce online store builder" },
+  { title: "Best Website Builders for Small Businesses", url: "best-website-builders-for-small-businesses.html", category: "Website & E-commerce", keywords: "best website builders wix squarespace shopify" },
+  { title: "Best E-commerce Platforms for LLC Owners", url: "best-ecommerce-platforms-for-llc-owners.html", category: "Website & E-commerce", keywords: "best ecommerce platforms shopify wix squarespace" },
+  { title: "Shopify Review (2026)", url: "shopify-review.html", category: "Software Review", keywords: "shopify review pricing ecommerce store" },
+  { title: "Wix Review (2026)", url: "wix-review.html", category: "Software Review", keywords: "wix review pricing website builder" },
+  { title: "Squarespace Review (2026)", url: "squarespace-review.html", category: "Software Review", keywords: "squarespace review pricing website templates" },
+  { title: "Shopify vs. Wix for E-commerce", url: "shopify-vs-wix.html", category: "Comparison", keywords: "shopify vs wix compare ecommerce" },
+  { title: "How to Establish an Online Business Presence", url: "how-to-establish-an-online-business-presence.html", category: "Website & E-commerce", keywords: "online business presence domain website email" },
+  { title: "Email Marketing & Automation (Category Hub)", url: "email-marketing-automation-software.html", category: "Category Hub", keywords: "email marketing automation newsletter workflows" },
+  { title: "Best Email Marketing Software for Small Businesses", url: "best-email-marketing-software-for-small-businesses.html", category: "Email & Automation", keywords: "best email marketing software mailerlite brevo kit" },
+  { title: "Business Automation Tools for Entrepreneurs", url: "business-automation-tools-for-entrepreneurs.html", category: "Email & Automation", keywords: "business automation zapier workflows triggers" },
+  { title: "MailerLite Review (2026)", url: "mailerlite-review.html", category: "Software Review", keywords: "mailerlite review pricing comfort power" },
+  { title: "Brevo Review (2026)", url: "brevo-review.html", category: "Software Review", keywords: "brevo review pricing sendinblue email" },
+  { title: "Kit Review (2026)", url: "kit-review.html", category: "Software Review", keywords: "kit convertkit review pricing newsletter creator" },
+  { title: "Email Marketing Software for New Businesses", url: "email-marketing-software-for-new-businesses.html", category: "Email & Automation", keywords: "email marketing new business can-spam list" },
+  { title: "Documents & Contracts (Category Hub)", url: "documents-contracts-software.html", category: "Category Hub", keywords: "documents contracts esignature proposals" },
+  { title: "Best Electronic Signature Software for Small Businesses", url: "best-electronic-signature-software-for-small-businesses.html", category: "Documents & Contracts", keywords: "best electronic signature esign pandadoc docusign" },
+  { title: "Best Proposal Software for Service Businesses", url: "best-proposal-software-for-service-businesses.html", category: "Documents & Contracts", keywords: "best proposal software quotes contracts" },
+  { title: "PandaDoc Review (2026)", url: "pandadoc-review.html", category: "Software Review", keywords: "pandadoc review pricing esign proposals" },
+  { title: "DocuSign Review (2026)", url: "docusign-review.html", category: "Software Review", keywords: "docusign review pricing envelopes esignature" },
+  { title: "How to Organize Business Documents Digitally", url: "how-to-organize-business-documents-digitally.html", category: "Documents & Contracts", keywords: "organize business documents digital folders backup" },
+  { title: "Business Software Planning (Category Hub)", url: "software-planning-hub.html", category: "Category Hub", keywords: "software planning stack budget" },
+  { title: "Best Software Stack for Single-Member LLCs", url: "best-software-stack-for-single-member-llcs.html", category: "Software Stack", keywords: "software stack single-member llc solo" },
+  { title: "Best Software Stack for Freelancers", url: "best-software-stack-for-freelancers.html", category: "Software Stack", keywords: "software stack freelancers billing" },
+  { title: "Best Software Stack for Consultants", url: "best-software-stack-for-consultants.html", category: "Software Stack", keywords: "software stack consultants advisory" },
+  { title: "Best Software Stack for Small Agencies", url: "best-software-stack-for-small-agencies.html", category: "Software Stack", keywords: "software stack small agencies team" },
+  { title: "Best Software Stack for E-commerce Businesses", url: "best-software-stack-for-ecommerce-businesses.html", category: "Software Stack", keywords: "software stack ecommerce online store" },
+  { title: "Best Software Stack for Local Businesses", url: "best-software-stack-for-local-businesses.html", category: "Software Stack", keywords: "software stack local business pos booking" },
+  { title: "Business Software for International Founders", url: "business-software-for-international-founders.html", category: "Software Stack", keywords: "international founders non-us llc software" },
+  { title: "LLC Cost Calculator (50-State Fees)", url: "llc-cost-calculator.html", category: "LLC Tools", keywords: "llc cost calculator state filing fees" },
+  { title: "LLC Startup Cost Estimator", url: "llc-startup-cost-estimator.html", category: "LLC Tools", keywords: "llc startup cost estimator budget" },
+  { title: "Annual Report Tracker", url: "llc-annual-report-tracker.html", category: "LLC Tools", keywords: "annual report tracker compliance deadlines" },
+  { title: "Secretary of State Business Search", url: "sos-search.html", category: "LLC Tools", keywords: "sos search name availability secretary of state" },
+  { title: "Business Structure & LLC Quiz", url: "quiz.html", category: "LLC Tools", keywords: "quiz business structure llc plan" },
+  { title: "Federal EIN Guide", url: "ein-guide.html", category: "LLC Guides", keywords: "ein guide irs ss-4 tax id" },
+  { title: "Best Business Bank Accounts", url: "best-business-bank-accounts.html", category: "Business Setup", keywords: "business bank accounts banking llc" },
+  { title: "Best Registered Agent Services", url: "best-registered-agent-services.html", category: "LLC Services", keywords: "registered agent services comparison" },
+  { title: "How to Start an LLC (All 50 States)", url: "start-llc.html", category: "LLC Guides", keywords: "start llc formation guide states" },
+  { title: "All Free LLC & Business Tools", url: "tools.html", category: "LLC Tools", keywords: "tools directory calculators" }
+];
+
 function initSearch() {
   const searchInput = document.getElementById("searchInput");
   const overlay = document.getElementById("searchModalOverlay");
@@ -1086,6 +1209,11 @@ function initSearch() {
 
   if (searchInput.dataset.searchBound === "true") return;
   searchInput.dataset.searchBound = "true";
+
+  const titleEl = document.getElementById("searchModalTitle");
+  if (titleEl) titleEl.textContent = "Search LLC Guides, Software & Tools";
+  searchInput.placeholder = "Search state, LLC topic, software, or tool (e.g. Wyoming, QuickBooks, CRM)...";
+  searchInput.setAttribute("aria-label", "Search LLC guides, business software, and tools");
 
   const stateGuideUrls = {
     'Alabama':'how-to-start-llc-in-alabama.html','Alaska':'how-to-start-llc-in-alaska.html',
@@ -1125,16 +1253,22 @@ function initSearch() {
       return;
     }
 
-    const matches = (typeof stateData !== "undefined" ? stateData : []).filter(s =>
+    const stateMatches = (typeof stateData !== "undefined" ? stateData : []).filter(s =>
       s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)
     );
 
-    if (matches.length === 0) {
-      resultsContainer.innerHTML = `<div style="color:var(--text-muted); padding:0.5rem;">No matching state guides found.</div>`;
+    const siteMatches = SITE_SEARCH_INDEX.filter(item =>
+      item.title.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.keywords.toLowerCase().includes(q)
+    ).slice(0, 10);
+
+    if (stateMatches.length === 0 && siteMatches.length === 0) {
+      resultsContainer.innerHTML = `<div style="color:#94A3B8; padding:0.5rem;">No matching guides, software pages, or tools found.</div>`;
       return;
     }
 
-    resultsContainer.innerHTML = matches.map(s => {
+    const stateHtml = stateMatches.map(s => {
       const guideUrl = (s.slug ? `how-to-start-llc-in-${s.slug}.html` : (stateGuideUrls[s.name] || '#'));
       return `
         <a href="${guideUrl}" class="search-result-row" style="display:block; padding:0.6rem 0.75rem; border-bottom:1px solid rgba(255,255,255,0.07); text-decoration:none; color:inherit; border-radius:6px; transition: background 0.15s ease;">
@@ -1142,6 +1276,14 @@ function initSearch() {
         </a>
       `;
     }).join("");
+
+    const siteHtml = siteMatches.map(item => `
+      <a href="${item.url}" class="search-result-row" style="display:block; padding:0.6rem 0.75rem; border-bottom:1px solid rgba(255,255,255,0.07); text-decoration:none; color:inherit; border-radius:6px; transition: background 0.15s ease;">
+        <strong style="color:#FFFFFF">${item.title}</strong> &mdash; <span style="color:#5EEAD4; font-size:0.8rem;">${item.category}</span>
+      </a>
+    `).join("");
+
+    resultsContainer.innerHTML = stateHtml + siteHtml;
   });
 
   // Handle Enter key to navigate to first result, and Escape to close

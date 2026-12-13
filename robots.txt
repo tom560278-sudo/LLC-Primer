@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /scripts/
 
 # Automated Platform & Affiliate Network Verification Bots
 User-agent: AwinBot
