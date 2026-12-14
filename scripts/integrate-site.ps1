@@ -49,8 +49,16 @@ foreach ($f in $existingHtmlFiles) {
   $footerOnlyMatch = [regex]::Match($script:SharedFooterHtml, '<footer class="site-footer">[\s\S]*?</footer>')
   $footerOnlyHtml = $footerOnlyMatch.Value
 
+  $searchModalMatch = [regex]::Match($script:SharedFooterHtml, '<div class="modal-overlay" id="searchModalOverlay"[\s\S]*')
+  $searchModalHtml = $searchModalMatch.Value.Trim()
+
+  $searchModalRegex = [regex]'<div class="modal-overlay" id="searchModalOverlay"[\s\S]*?<div id="searchResults"[^>]*></div>\s*</div>\s*</div>'
+
   $content = $headerRegex.Replace($orig, { param($m) $script:SharedHeaderHtml.Trim() }, 1)
   $content = $footerRegex.Replace($content, { param($m) $footerOnlyHtml }, 1)
+  if ($searchModalRegex.IsMatch($content)) {
+    $content = $searchModalRegex.Replace($content, { param($m) $searchModalHtml }, 1)
+  }
 
   if ($content -ne $orig) {
     [System.IO.File]::WriteAllText($f.FullName, $content, $utf8NoBom)

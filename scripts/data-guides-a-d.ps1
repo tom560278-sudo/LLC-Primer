@@ -239,6 +239,16 @@ $script:GuidesADPages += (New-EditorialGuidePage `
         <li><strong>Smart payment retries &amp; card expiry alerts:</strong> Failed expired cards are a common cause of involuntary churn; tools like Stripe Invoicing include automated retry schedules.</li>
         <li><strong>Proration &amp; pause controls:</strong> Agencies often adjust retainer scopes quarterly—make sure edits do not cancel the entire client payment method.</li>
       </ul>
+
+      <h2>Free &amp; Manual Alternative for Under 3 Clients</h2>
+      <p>If you only bill one or two stable retainer clients, setting a monthly calendar reminder to send a duplicated PDF invoice with your business ACH instructions keeps payment fees at zero while letting you test demand before committing to monthly billing subscriptions.</p>
+
+      <h2>Common Mistakes to Avoid</h2>
+      <ul>
+        <li>Enabling automatic card charges without clear signed authorization in your client service agreement (<a href="documents-contracts-software.html">Documents &amp; Contracts</a>).</li>
+        <li>Paying high card processing percentages (typically ~2.9% + 30&cent;) on large $3,000+ monthly retainers where lower-cost ACH bank transfers save hundreds per year.</li>
+        <li>Letting invoice numbers reset or fall out of sequence when editing a recurring profile.</li>
+      </ul>
 '@
 )
 
@@ -260,6 +270,13 @@ $script:GuidesADPages += (New-EditorialGuidePage `
 
       <h2>Protecting Cash Flow on Client Projects</h2>
       <p>Always collect a 25%–50% kickoff deposit before beginning custom consulting or creative work, specify revision scope in a signed agreement (<a href="documents-contracts-software.html">Documents &amp; Contracts</a>), and verify W-9 requirements (<a href="do-llc-get-1099.html">Do LLCs Get 1099s?</a>).</p>
+
+      <h2>Billing Criteria &amp; Common Freelancer Pitfalls</h2>
+      <ul>
+        <li><strong>Billing by hour vs. value milestone:</strong> Time tracking helps diagnose underpriced engagements even when you quote clients fixed fees—verify that exported timesheets attach cleanly to client bills.</li>
+        <li><strong>Fee pass-through &amp; ACH availability:</strong> Offering free or 1%-capped ACH bank payment alongside cards often nudges larger corporate clients away from expensive credit card processing fees.</li>
+        <li><strong>Clear late-payment clauses:</strong> State exact net terms (such as Net 15 or Receipt) on every PDF and online link rather than leaving due dates blank (<a href="how-to-track-and-manage-unpaid-invoices.html">Managing Unpaid Invoices</a>).</li>
+      </ul>
 '@
 )
 
@@ -282,6 +299,13 @@ $script:GuidesADPages += (New-EditorialGuidePage `
         <li><strong>15 days past due:</strong> Direct phone call or firm written reminder attaching the signed agreement and asking for an exact payment date.</li>
         <li><strong>30+ days past due:</strong> Pause ongoing work per your contract terms and offer a structured payment plan or formal demand letter if unresolved.</li>
       </ol>
+
+      <h2>Prevention Habits That Eliminate Late Invoices</h2>
+      <ul>
+        <li>Collect your client's accounts-payable inbox and PO number during project kickoff rather than after work is delivered.</li>
+        <li>Reconcile open receivables alongside your <a href="best-business-bank-accounts.html">business bank account</a> once per week so overdue balances never go unnoticed for 60+ days.</li>
+        <li>Separate minor clerical billing delays from genuine payment disputes before considering formal collections or small-claims options.</li>
+      </ul>
 '@
 )
 
@@ -310,8 +334,15 @@ $script:GuidesADPages += (New-EditorialGuidePage `
         </table>
       </div>
 
+      <h2>How to Evaluate CRM Tiers Without Overpaying</h2>
+      <ul>
+        <li><strong>Two-way email sync gates:</strong> Verify whether syncing replies from your business inbox is included on the free/starter plan or restricted behind mid-tier upgrades.</li>
+        <li><strong>Per-seat scaling math:</strong> Multiply seat price by everyone who will touch leads next year, not just today—see our <a href="business-software-cost-calculator.html">Software Cost Calculator</a>.</li>
+        <li><strong>Data export portability:</strong> Confirm clean CSV exports for contacts, deals, and notes before loading years of customer history.</li>
+      </ul>
+
       <h2>When Not to Buy Any CRM</h2>
-      <p>If you handle fewer than 10–15 active prospects per month as a solo owner, read <a href="do-small-businesses-need-a-crm.html">Do Small Businesses Need a CRM?</a> before spending time configuring pipelines.</p>
+      <p>If you handle fewer than 10–15 active prospects per month as a solo owner, read <a href="do-small-businesses-need-a-crm.html">Do Small Businesses Need a CRM?</a> before spending time configuring pipelines—an organized spreadsheet and calendar reminders often work faster at zero subscription cost.</p>
 '@
 )
 
@@ -360,7 +391,12 @@ $script:GuidesADPages += (New-EditorialGuidePage `
         <li><strong>Won — Onboarding:</strong> Handed off cleanly into project workspace (<a href="clickup-review.html">ClickUp</a> / <a href="notion-review.html">Notion</a>).</li>
         <li><strong>Closed / Archived:</strong> Logged with reason ("timing", "budget", "competitor") for respectful quarterly check-ins.</li>
       </ol>
-      <p>Compare <a href="hubspot-vs-pipedrive.html">HubSpot CRM vs. Pipedrive</a> to pick between an all-in-one marketing/sales base or a dedicated pipeline board.</p>
+      <h2>Making a Service CRM Stick Without Daily Admin Bloat</h2>
+      <ul>
+        <li>Keep required fields minimal at each stage (Company, Primary Contact, Estimated Value, Next Follow-Up Date)—too many mandatory fields cause consultants to stop updating deals.</li>
+        <li>Log every discovery call next step immediately before leaving the call, even if only on a spreadsheet or free CRM starter tier.</li>
+        <li>Compare <a href="hubspot-vs-pipedrive.html">HubSpot CRM vs. Pipedrive</a> to pick between an all-in-one marketing/sales base or a dedicated pipeline board, or evaluate <a href="zoho-crm-review.html">Zoho CRM</a> if your books already run in Zoho Books.</li>
+      </ul>
 '@
 )
 
@@ -388,7 +424,12 @@ $script:GuidesADPages += (New-EditorialGuidePage `
           </tbody>
         </table>
       </div>
-      <p>Before paying for multi-seat boards, check whether your existing Google Workspace or Microsoft 365 subscription already covers shared calendars, Drive folders, and lightweight task lists.</p>
+      <h2>How Small Teams Avoid Project Management Tool Fatigue</h2>
+      <ul>
+        <li><strong>Pick one source of truth:</strong> Running client deadlines in ClickUp while hiding SOPs in Notion and chatting over three messengers creates double work.</li>
+        <li><strong>Audit free workspace tools first:</strong> Before paying for multi-seat boards, check whether your existing Google Workspace or Microsoft 365 subscription already covers shared calendars, Drive folders, and lightweight task lists.</li>
+        <li><strong>Verify guest billing rules:</strong> Ask whether contractors and external clients count toward paid seat quotas before onboarding an active project.</li>
+      </ul>
 '@
 )
 
@@ -408,6 +449,15 @@ $script:GuidesADPages += (New-EditorialGuidePage `
         <li><strong>Actionable Task Queue:</strong> Track weekly client deliverables in a simple board (<a href="clickup-review.html">ClickUp Free</a> or native Reminders/Tasks).</li>
         <li><strong>Password &amp; MFA Manager:</strong> Protecting banking, registrar, and tax portals with unique credentials saves hours of locked-account recovery.</li>
       </ul>
+
+      <h2>Practical Discipline Beats Complex Automations</h2>
+      <p>Start with free built-in tools before purchasing paid productivity suites. Hold a brief 20-minute weekly planning review every Friday or Monday to clear your inbox, archive finished files (<a href="how-to-organize-business-documents-digitally.html">Document Organization Guide</a>), and verify upcoming statutory deadlines such as state annual reports (<a href="llc-annual-report-tracker.html">Annual Report Tracker</a>).</p>
+
+      <h2>Warning Signs of App Bloat</h2>
+      <ul>
+        <li>Keeping duplicate task lists in Notion, ClickUp, and sticky notes simultaneously.</li>
+        <li>Subscribing to AI note-takers or automation connectors before building a consistent weekly calendar routine.</li>
+      </ul>
 '@
 )
 
@@ -426,6 +476,15 @@ $script:GuidesADPages += (New-EditorialGuidePage `
         <li><strong>Reusable Delivery Templates:</strong> Turn recurring onboarding and monthly retainer workflows into one-click task templates.</li>
         <li><strong>Capacity &amp; Timeline Views:</strong> Use workload views (ClickUp Business or monday.com Pro) when team utilization exceeds 4–5 active client accounts.</li>
       </ul>
-      <p>Read <a href="clickup-vs-monday.html">ClickUp vs. monday.com</a> and our <a href="best-software-stack-for-small-agencies.html">Small Agency Software Stack</a> for complete tooling recommendations.</p>
+      <h2>When a Small Agency Can Skip Paid Software Initially</h2>
+      <p>Two-person agencies managing fewer than four client retainers can start cleanly with a shared weekly doc, Google Calendar deadlines, and recurring client invoices (<a href="recurring-invoicing-software.html">Recurring Invoicing</a>) before paying per-seat project management licenses.</p>
+
+      <h2>Avoiding Margin Erosion on Agency Seats</h2>
+      <ul>
+        <li>Check whether contractor time tracking connects cleanly to client retainer invoicing (<a href="invoicing-software-for-freelancers-consultants.html">Billing Workflows</a>) so unbilled hours never leak profit margin.</li>
+        <li>Standardize client feedback into one portal view rather than letting approvals scatter across Slack, texts, and PDF attachments.</li>
+        <li>Keep a lean archive template so wrapped client projects move out of active seats without losing SOPs or deliverables.</li>
+        <li>Read <a href="clickup-vs-monday.html">ClickUp vs. monday.com</a> and our <a href="best-software-stack-for-small-agencies.html">Small Agency Software Stack</a> before committing to annual multi-seat contracts.</li>
+      </ul>
 '@
 )

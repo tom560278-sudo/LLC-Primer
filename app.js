@@ -1210,7 +1210,7 @@ function initSearch() {
   if (searchInput.dataset.searchBound === "true") return;
   searchInput.dataset.searchBound = "true";
 
-  const titleEl = document.getElementById("searchModalTitle");
+  const titleEl = document.getElementById("searchModalTitle") || (overlay ? overlay.querySelector("h3") : null);
   if (titleEl) titleEl.textContent = "Search LLC Guides, Software & Tools";
   searchInput.placeholder = "Search state, LLC topic, software, or tool (e.g. Wyoming, QuickBooks, CRM)...";
   searchInput.setAttribute("aria-label", "Search LLC guides, business software, and tools");

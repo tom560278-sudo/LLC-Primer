@@ -177,7 +177,8 @@ $mainHubBody = @'
       </section>
 
       <!-- Section 6: Recommended Foundational Guides -->
-      <section class="bs-section">
+      <!-- Section 6: Recommended Educational Guides -->
+      <section id="software-guides" class="bs-section">
         <h2>Foundational Software Guides</h2>
         <div class="bs-card-grid bs-card-grid--3">
           <div class="bs-card">
@@ -208,7 +209,7 @@ $mainHubBody = @'
       </section>
 
       <!-- Section 7: Reviews & Comparisons -->
-      <section class="bs-section">
+      <section id="software-reviews" class="bs-section">
         <h2>Researched Software Reviews &amp; Side-by-Side Comparisons</h2>
         <p>Our individual reviews examine published pricing, user caps, regional availability, trade-offs, and limitations—without fabricated star ratings or commission-ordered rankings.</p>
         <div class="bs-card-grid bs-card-grid--3">
@@ -262,7 +263,7 @@ $mainHubBody = @'
             <a href="business-software-cost-calculator.html" class="bs-btn-sm bs-btn-sm--primary">Calculate Software Costs &rarr;</a>
           </div>
           <div class="bs-card">
-            <div><span class="bs-card-kicker">Tool 3</span><h3>Software Setup Checklist</h3><p>Track 39 operational setup, security, and subscription-hygiene steps across 10 categories.</p></div>
+            <div><span class="bs-card-kicker">Tool 3</span><h3>Software Setup Checklist</h3><p>Track 38 operational setup, security, and subscription-hygiene steps across 10 categories.</p></div>
             <a href="business-software-checklist.html" class="bs-btn-sm bs-btn-sm--primary">Open Setup Checklist &rarr;</a>
           </div>
         </div>

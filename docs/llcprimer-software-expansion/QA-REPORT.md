@@ -1,76 +1,55 @@
-# LLCPrimer Business Software Ecosystem — Quality Assurance Report
+# LLCPrimer Business Software Ecosystem — Post-Implementation Audit & QA Report
 
-**Date:** 2026-12-13  
-**Branch:** `feat/business-software-ecosystem`  
-**Local Preview Audited:** `http://127.0.0.1:8765/`
-
----
-
-## 1. Static Route, Link & SEO Audit (`ROUTE-AUDIT.csv`)
-
-Executed across all root HTML files after the final rebuild:
-- **Total HTML Files Audited:** `182` (`109` existing preserved + `73` new Business Software pages)
-- **Broken Internal HTML Links:** `0` actual broken internal links (the static regex flagged 2 JS template-literal strings inside pre-existing legacy `<script>` tags: `llc-annual-report-tracker.html -> ${portalLink}` and `quiz.html -> ${stateGuideUrl}`; earlier `best-ecommerce-platforms-for-llc-owners.html -> amazon-etsy-llc-guide.html` was caught and fixed to `llc-for-amazon-etsy-sellers.html`)
-- **Duplicate `<title>` Tags:** `0`
-- **Missing `<h1>` Tags:** `0`
-- **New Pages Missing Meta Description:** `0`
-- **New Pages Missing Production Canonical URL (`https://llcprimer.com/<slug>`):** `0`
-- **Sitemap (`sitemap.xml`):** `182` canonical URLs; `0` broken local file targets
-- **Search Index (`SITE_SEARCH_INDEX` in `app.js`):** All `83` search entries resolve to valid HTML files
-- **Unfinished / Placeholder Strings Scan (`lorem ipsum`, `TODO`, `FIXME`, `coming soon`):** `0` hits
+**Audit Date:** 2026-12-14  
+**Repository Branch:** `main` (updated from `feat/business-software-ecosystem`)  
+**Audited Local Preview:** `http://127.0.0.1:8765/`  
+**Deployed Vercel Preview:** `https://llc-primer-eight.vercel.app/`
 
 ---
 
-## 2. Rendered Browser QA Summary (Live Local Preview)
+## 1. Investigation & Resolution of Preliminary External QA Findings (`QA-01` to `QA-04`)
 
-### Homepage (`index.html`) — PASS
-- **Desktop Header (`1280x800`, `1440x900`):** All 7 top navigation items (including `Business Software`) sit cleanly on one row without wrapping or clipping; scrolling down smoothly shrinks `.site-header` (`90px` -> `66px` `.header-scrolled`).
-- **Dropdown Interaction:** Hover/focus opens the 2-column `Business Software` dropdown (`520px x 417px`) containing all 8 categories, 3 tools, and `Explore Business Software Hub ->`; pressing `Escape` closes it cleanly.
-- **Compact Homepage Discovery Section (`#business-software-discovery`):** `"Your LLC is formed. What's next?"`, 4 category cards (`Accounting`, `Invoicing`, `Customer Management`, `More Business Tools`), and `"Explore Business Software ->"` CTA render cleanly before `#cta-section`.
-- **Footer Alignment:** All 5 footer columns (Brand + `hello@llcprimer.com` + LinkedIn link, Popular States, Free Calculators, Business Software, Publisher Trust) align evenly on desktop (`y=292, h=299`) with zero empty grid tracks and stack vertically on `375px` mobile.
-- **Privacy & Cookies Toast:** Appears exclusively on `index.html`; `0` instances on subpages.
-- **Horizontal Overflow (`scrollWidth <= clientWidth`):** `0` overflow measured at `320x568`, `375x812`, `768x1024`, `1280x800`, and `1440x900`. Console errors: `0`.
-
-### Search & Existing Site Regressions — PASS
-- **Search Modal:** `"QuickBooks"` returned 4 relevant software guides/reviews/comparisons; `"Wyoming"` returned `how-to-start-llc-in-wyoming.html` (`Wyoming LLC — $100 State Fee`); `Escape` closes modal.
-- **Existing Pages Tested:** `tools.html`, `llc-cost-calculator.html`, `how-to-start-llc-in-wyoming.html` returned HTTP `200`, `0` broken images, `0` horizontal overflow, `0` console errors.
-
-### Main Hub, Directory, Category Hub, Review & Comparison — PASS (After Fixes)
-- **`business-software.html`:** All 8 category cards rendered; directory filtering verified (`22` total -> Free only `16 of 22` -> Accounting `3 of 22` -> `"Zoho"` `1 of 22` -> unmatched query `0 of 22` empty state + reset -> Reset `22 of 22`).
-- **`accounting-bookkeeping-software.html`, `freshbooks-review.html`, `freshbooks-vs-quickbooks.html`:** HTTP `200`, breadcrumbs, editorial & commercial disclosures, and tables rendered cleanly inside viewport width. Console errors after fixing `stateData` double-declaration: `0`.
-
-### Interactive Tool 1 — Business Software Finder (`business-software-finder.html`) — PASS
-- Walked full 6-step flow (`Freelancer` -> `Solo` -> `Newly formed` -> `Free tools only ($0/mo)` -> `Accounting` + `Invoicing` -> `Low cost`).
-- Strict Free-Only guardrails verified: core recommendations showed verified `$0` options (`Zoho Books`, `Wave`), while paid products appeared only under optional future considerations.
-- Verified `Edit Answers` (updating Budget to `$50-$100/month` & Priority to `Simplicity` updates recommendations to include `FreshBooks (Paid / Trial)`) and `Restart` (resets cleanly to Step 1 / 17%). Console errors: `0`.
-
-### Interactive Tool 2 — Business Software Cost Calculator (`business-software-cost-calculator.html`) — PASS
-- Verified empty state after `Reset Calculator` (`$0` across metrics + `"No software entries added yet..."`).
-- Entered Mandatory Test Examples A, B, C, and D via UI:
-  - Example A (`$20/mo` flat-rate): `$20/mo`, `$240/yr`
-  - Example B (`$15/mo` per-seat x 3 seats): `$45/mo`, `$540/yr`
-  - Example C (`$120/yr` flat-rate): `$10/mo`, `$120/yr`
-  - Example D (`$100` one-time): `$0/mo`, `$100` one-time
-  - **Portfolio Totals Verified:** Monthly Equivalent `$75`, Annual Recurring `$900`, One-Time `$100`, Year 1 `$1,000`, Subsequent Annual `$900`, Category Breakdown exact.
-- Verified budget comparison (`$60` target -> Over target `$15/mo`; `$100` target -> Within target `$25/mo`), `Edit` / `Save Changes`, `Remove`, empty/negative validation errors (`#calcFormError`), `Load Sample Stack (A-D)`, and `375x812` mobile zero-overflow. Console errors: `0`.
-
-### Interactive Tool 3 — Business Software Setup Checklist (`business-software-checklist.html`) — PASS
-- Verified all `10` categories (`38` exact tasks matching spec Section 24): initial `0 of 38 tasks completed (0%)`.
-- Checked 4 items across 3 categories -> category progress (`50%`, `25%`, `20%`) and overall (`4 of 38 tasks completed (11%)`) updated live.
-- Reloaded page -> verified `localStorage` (`llcprimer_sw_checklist_v1`) persistence.
-- Tested `Reset Checklist` -> `Cancel` (preserved `4 of 38`) -> `Reset Checklist` -> `Confirm` (cleared to `0 of 38 (0%)`). Console errors: `0`.
+| ID | Preliminary Concern | Finding Before Fix | Corrective Action Applied | Post-Fix Verification |
+|---|---|---|---|---|
+| **QA-01** | Footer `"Software Guides & Reviews"` link routed specifically to Accounting category | Confirmed: pointed to `accounting-bookkeeping-software.html` on all 182 pages | Added `id="software-guides"` and `id="software-reviews"` anchors on `business-software.html` and updated footer link across all 182 HTML pages to `business-software.html#software-guides` | **PASS** — `index.html` & `how-to-start-llc-in-wyoming.html` verified; clicking link navigates directly to `#software-guides` (`0` stale footer links across 182 files) |
+| **QA-02** | Homepage & legacy search modal showed state-only copy | Confirmed: 109 original pages had `<h3>Search 50-State LLC Fees & Guides</h3>` without `#searchModalTitle` | Synced `#searchModalOverlay` across all 109 legacy HTML files to `"Search LLC Guides, Software & Tools"` (`id="searchModalTitle"`) + updated `app.js` fallback selector | **PASS** — Verified identical `"Search LLC Guides, Software & Tools"` modal + results for `"CRM"` (`7` results) and `"Texas"` (`1` result) on both `index.html` and `how-to-start-llc-in-wyoming.html` (`0` stale headings across 182 files) |
+| **QA-03** | Verify sitemap XML validity & URL preservation | Verified: `sitemap.xml` valid XML containing `182` unique canonical URLs (`109` original + `73` new) | Verified live HTTPS status (`200 OK`) on `https://llc-primer-eight.vercel.app/sitemap.xml` and local HTTP `200 OK` across all 182 sitemap routes | **PASS** — `182 / 182` routes returned HTTP `200 OK`, `0` failures |
+| **QA-04** | Verify editorial methodology covers Business Software research | Partial gap: `how-we-review.html` covered software methodology, while `editorial-policy.html` referenced only LLC laws/formation & `"Our editorial team"` | Updated `editorial-policy.html` Sections 1–3 to explicitly cover official software vendor pricing/documentation verification, free/manual alternatives, honest research distinction, and brand-only LLCPrimer attribution | **PASS** — Verified both `editorial-policy.html` and `how-we-review.html` return HTTP `200`, `0` console errors |
 
 ---
 
-## 3. Defects Found & Resolved During QA
-1. **Broken Legacy Link in Guide:** Fixed `amazon-etsy-llc-guide.html` -> `llc-for-amazon-etsy-sellers.html` inside `scripts/data-guides-e-h.ps1` and regenerated `best-ecommerce-platforms-for-llc-owners.html`.
-2. **Duplicate `stateData` Script Declaration:** Removed duplicate `<script src="state-data.js"></script>` from `scripts/layout-template.ps1` (since `app.js` declares `stateData`), eliminating `Uncaught SyntaxError` across all 73 pages.
-3. **Cost Calculator Unmounted Form UI:** Added complete responsive form/summary/table markup injection inside `initSoftwareCostCalculator()` in `software-tools.js`.
-4. **Checklist Copy Count Mismatch:** Corrected `"39"` references to `"38"` in `scripts/data-tools.ps1` and `tools.html` to match the 38 spec tasks implemented.
-5. **PowerShell Dollar-Sign String Expansion:** Detected `$11`, `$10`, `$12`, `$25`, `$50K` stripped inside double-quoted `.ps1` strings; AST-escaped all 56 occurrences across `scripts/data-*.ps1`, regenerated all 73 HTML pages, and verified `0` remaining missing dollar signs.
+## 2. Additional Security & Editorial Audit Fixes Implemented
+
+1. **Prevented Public Vercel Exposure of Internal Docs & Scripts (`.vercelignore`):**
+   - Initial check of `https://llc-primer-eight.vercel.app/docs/llcprimer-software-expansion/IMPLEMENTATION-STATUS.md` returned HTTP `200` publicly because Vercel deploys the repo root without an ignore file.
+   - Added `.vercelignore` excluding `docs/`, `scripts/`, and `*.zip`, and placed `LLCPRIMER_FINAL_QA_PACKAGE.zip` outside `D:\LLC-Primer-main\` cleanly.
+2. **Editorial & Publisher-First Enrichment (`18` Pages):**
+   - Identified 17 Category/Stack guides (`82–145` words) plus `#73` static checklist guidance that could be thin independently; enriched all 18 pages with concrete selection criteria, manual/free starting options, and common pitfalls so all **73/73 requirements** pass `REQUIREMENTS-RECONCILIATION.csv` cleanly.
+3. **Removed Stale `39`-Task Text:** Fixed remaining `"Track 39..."` reference on `business-software.html` (`scripts/data-hubs.ps1`) to match the exact **38** checklist tasks implemented.
 
 ---
 
-## 4. Known Testing Limitations & External Link Caveats
-- **Pricing URL Automated CLI Checks:** Out of `22` official vendor pricing URLs in `RESEARCH-SOURCES.csv`, `17` returned HTTP `200` via PowerShell GET requests; `5` timed out, closed TLS connections, or returned `429` to non-browser CLI requests (`quickbooks.intuit.com/pricing/`, `pipedrive.com/en/pricing`, `monday.com/pricing`, `squarespace.com/pricing`, `pandadoc.com/pricing/`). Verified facts for those 5 also drew on search-indexed vendor pages recorded in `RESEARCH-SOURCES.csv`.
-- **Remaining Viewports / Automated Headless Unit Runner:** Node/npm/python are not installed in this Windows environment, so JS calculations and rendered flows were verified interactively in Chromium via the browser subagent rather than a separate Node test suite. Responsive overflow was measured at `320px`, `375px`, `768px`, `1280px`, and `1440px` (`390px`, `430px`, `1024px`, and `1920px` were not individually sampled).
+## 3. Complete Website, Responsive (`320px`–`1920px`) & Regression Results
+
+- **Static & SEO Audit (`182` HTML files post-edit):**
+  - `182 / 182` HTTP `200 OK` over local server crawl (`0` failures)
+  - `73 / 73` Business Software requirements reconciled (`PASS` = `73`, `CHECK` = `0` in `REQUIREMENTS-RECONCILIATION.csv`)
+  - `0` invalid `<script type="application/ld+json">` blocks
+  - `0` duplicate `<title>` tags, `0` missing `<h1>` tags, `0` missing canonicals/meta descriptions on new pages, `0` unfinished placeholder strings
+  - `0` broken HTML internal hrefs (`2` regex flags were JS template strings `${portalLink}` & `${stateGuideUrl}` inside existing calculator/quiz scripts)
+- **9 Required Viewports (`scrollWidth <= clientWidth`, `0` console errors):**
+  - Audited `index.html`, `business-software.html`, and `business-software-cost-calculator.html` across `320x568`, `375x812`, `390x844`, `430x932`, `768x1024`, `1024x768`, `1280x800`, `1440x900`, `1920x1080` (`27 / 27` checks fit viewport cleanly; mobile tables scroll cleanly inside table wrapper).
+  - Verified mobile hamburger toggle on `375x812` opens/closes cleanly and expands `Business Software` to all 8 categories + 4 planning links.
+- **Interactive Tools Verification (`0` console errors across all 3 tools):**
+  - **Business Software Finder (`business-software-finder.html`):** Verified all 7 business types, 5 team sizes, 4 stages, 6 budgets, 11 needs, 6 priorities, 0-needs validation, strict Free-Only guardrail (13 free cards vs. 0 paid cards in core results), determinism on repeat run, `Back`, `Edit Answers`, `Reset`, `Restart`.
+  - **Business Software Cost Calculator (`business-software-cost-calculator.html`):** Verified Mandatory combined A+B+C+D (`$75` mo eq., `$900` annual, `$100` one-time, `$1,000` Year 1, `$900` subsequent), zero cost (`$0`), decimal (`$19.99/mo -> $239.88/yr`), annual per-seat (`$100/yr x 4 -> $400/yr`, `$33.33/mo`), setup `$50` + extra monthly `$10` across `flat-rate` (`$890` Y1) vs `per-seat` (`$1,130` Y1), large value (`$9,999.99/mo -> $119,999.88/yr`), and empty/negative/0-seat error messages (`#calcFormError`).
+  - **Software Setup Checklist (`business-software-checklist.html`):** Verified 10 categories / 38 tasks (`0 -> 2 -> 1`), `localStorage` persistence on reload, `Reset -> Cancel`, and `Reset -> Confirm`.
+- **Existing Website Regression Suite (`8/8` PASS, `0` console errors, no Privacy toast outside homepage):**
+  - Verified `llc-cost-calculator.html`, `llc-startup-cost-estimator.html`, `quiz.html`, `sos-search.html`, `llc-annual-report-tracker.html`, `tools.html`, `how-to-start-llc-in-wyoming.html`, `privacy-policy.html`, and confirmed Privacy toast appears **exclusively** on `index.html`.
+
+---
+
+## 4. Documented Testing Limitations / Caveats
+- **Playwright `page.evaluate` Disabled:** The browser QA sandbox blocks `page.evaluate` / `$eval`, so simulated `localStorage` failure fallback could not be stubbed via `window.localStorage` override inside the browser harness (though `try/catch` guards wrap every `localStorage` call in `software-tools.js`).
+- **Node/npm/python Absent in Environment:** Calculation & logic tests were executed directly in the live rendered Chromium UI rather than an offline Node runner.
+- **External Pricing URL CLI Checks:** `17 / 22` official vendor pricing URLs returned HTTP `200` via PowerShell GET requests; `5 / 22` timed out, closed TLS, or returned `429` to CLI requests (`quickbooks.intuit.com/pricing/`, `pipedrive.com/en/pricing`, `monday.com/pricing`, `squarespace.com/pricing`, `pandadoc.com/pricing/`), documented in `RESEARCH-SOURCES.csv`.
